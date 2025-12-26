@@ -3,7 +3,6 @@ import { useAuth } from '../hooks/useAuth'
 import { useTasks } from '../hooks/useTasks'
 import TaskList from '../components/TaskList'
 import TaskForm from '../components/TaskForm'
-import { Task } from '../lib/supabase'
 
 export default function DashboardPage() {
   const { user, signOut } = useAuth()

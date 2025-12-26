@@ -9,7 +9,6 @@ interface TaskCardProps {
 }
 
 export default function TaskCard({ task, onUpdate, onDelete }: TaskCardProps) {
-  const [isEditing, setIsEditing] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const priorityColors = {

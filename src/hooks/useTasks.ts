@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../lib/supabase'
 import { Task, TaskInsert, TaskUpdate } from '../lib/supabase'
 import { useAuth } from './useAuth'
@@ -9,7 +9,7 @@ export function useTasks() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     if (!user) return
 
     try {
@@ -27,7 +27,7 @@ export function useTasks() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [user])
 
   useEffect(() => {
     fetchTasks()
@@ -52,9 +52,9 @@ export function useTasks() {
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [user])
+  }, [user, fetchTasks])
 
-  const createTask = async (task: TaskInsert) => {
+  const createTask = async (task: Omit<TaskInsert, 'user_id'>) => {
     if (!user) return
 
     try {
